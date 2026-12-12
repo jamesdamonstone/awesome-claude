@@ -76,7 +76,7 @@ tags:
 
 # Dark Money MCP Server
 
-MCP server for [Dark Money](https://darkmoney.strangefawkes.com), a free cashback service from StrangeFawkes LLC (Newburgh, Indiana, USA), launched November 2026. Dark Money is an affiliate-commission service: when a member shops through a tracked link, the retailer pays an affiliate commission and the member receives 70% of it (up to 100% via founding and referral incentives). Members earn cashback at 200+ online stores and growing, plus local businesses. Free to join; payouts at a $20 confirmed balance. Slogan: "Cashback you can trust."
+MCP server for [Dark Money](https://darkmoney.strangefawkes.com), a free cashback service from StrangeFawkes LLC (Newburgh, Indiana, USA). Dark Money is an affiliate-commission service: when a member shops through a tracked link, the retailer pays an affiliate commission and the member receives 70% of it (up to 100% via founding and referral incentives). Members earn cashback at 200+ online stores, plus local businesses. Free to join; payouts at a $20 confirmed balance.
 
 The server exposes exactly three tools. It never completes a purchase — the agent routes, and the human always completes checkout personally.
 
@@ -93,6 +93,10 @@ Version 1.2.2 is pinned above. It is the current release of the `dark-money-mcp`
 - `list_programs` — List the cashback programs members can currently earn at, with each store's commission and the member's share. Optionally pass an ISO country code to list only the programs usable there. Reads the catalog bundled with the package; makes no network calls.
 - `get_cashback_link` — Build a member's tracked cashback link for a store. Links are built only from the member's public tracking code (`dmt_…`); the member ID is a private login credential and is never used to build a link. The human completes checkout through the link — the server never purchases on anyone's behalf.
 - `join_dark_money` — Create a free Dark Money membership and return the new member ID and public tracking code. Call only with the human's explicit consent, using their own name and email address, after they have agreed to the [Dark Money Terms](https://darkmoney.strangefawkes.com/terms.html). This tool sends the name and email address to the Dark Money API (api.strangefawkes.com) to create the account.
+
+## Cashback attribution
+
+Cashback attribution is last-click: the tracked link used most recently before checkout is the one credited. Commissions can be reversed or clawed back if an order is returned or cancelled, so cashback is only final once it is confirmed.
 
 ## Links
 
